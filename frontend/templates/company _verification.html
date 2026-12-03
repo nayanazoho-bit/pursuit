@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Company Verification | PURSUIT{% endblock %}
+{% block breadcrumb %}COMPANY VERIFICATION{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <span class="section-label">BUSINESS CREDIBILITY CHECK</span>
+    <h1>Company Verification</h1>
+    <p>
+        Examine company information and identify possible warning signs
+        before accepting a job opportunity.
+    </p>
+</section>
+
+
+<section class="verification-layout">
+
+    <!-- COMPANY FORM -->
+    <div class="job-form-card">
+
+        <div class="form-card-heading">
+            <div>
+                <span class="section-label">COMPANY INFORMATION</span>
+                <h2>Enter company details</h2>
+                <p>Provide the available information about the organisation.</p>
+            </div>
+
+            <div class="form-heading-icon">⌂</div>
+        </div>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="job-form-group">
+                <label for="company_name">Company Name</label>
+                <input
+                    type="text"
+                    id="company_name"
+                    name="company_name"
+                    placeholder="Enter the registered company name"
+                    required
+                >
+            </div>
+
+
+            <div class="job-form-group">
+                <label for="website">Official Website <span>(Optional)</span></label>
+                <input
+                    type="url"
+                    id="website"
+                    name="website"
+                    placeholder="https://www.example.com"
+                >
+            </div>
+
+
+            <div class="job-form-group">
+                <label for="email">Company Email <span>(Optional)</span></label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="contact@example.com"
+                >
+            </div>
+
+
+            <div class="job-form-group">
+                <label for="location">Company Location <span>(Optional)</span></label>
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    placeholder="City, State or Country"
+                >
+            </div>
+
+
+            <div class="job-form-group">
+                <label for="additional_details">Additional Information <span>(Optional)</span></label>
+                <textarea
+                    id="additional_details"
+                    name="additional_details"
+                    rows="5"
+                    placeholder="Enter any other information about the company..."
+                ></textarea>
+            </div>
+
+
+            <button type="submit" class="analyse-submit-button">
+                Verify Company <span>→</span>
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- INFORMATION PANEL -->
+    <aside class="analysis-info-panel">
+
+        <div class="info-panel-top">
+            <span class="section-label">VERIFICATION GUIDE</span>
+
+            <h2>Look beyond the company name.</h2>
+
+            <p>
+                A professional-looking website or email address alone
+                does not establish that a company is legitimate.
+            </p>
+        </div>
+
+
+        <div class="info-step">
+            <span class="step-number">01</span>
+
+            <div>
+                <h3>Company Identity</h3>
+                <p>Review the company name and available organisational details.</p>
+            </div>
+        </div>
+
+
+        <div class="info-step">
+            <span class="step-number">02</span>
+
+            <div>
+                <h3>Website and Email</h3>
+                <p>Examine website and email-domain consistency.</p>
+            </div>
+        </div>
+
+
+        <div class="info-step">
+            <span class="step-number">03</span>
+
+            <div>
+                <h3>Potential Warning Signs</h3>
+                <p>Look for inconsistencies and suspicious information.</p>
+            </div>
+        </div>
+
+
+        <div class="info-panel-note">
+            <span>ⓘ</span>
+
+            <p>
+                Verification results should be treated as indicators,
+                not definitive proof of legitimacy or fraud.
+                Independently confirm important company details.
+            </p>
+        </div>
+
+    </aside>
+
+</section>
+
+{% endblock %}

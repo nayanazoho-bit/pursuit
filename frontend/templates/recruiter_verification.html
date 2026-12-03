@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Recruiter Verification | PURSUIT{% endblock %}
+{% block breadcrumb %}RECRUITER VERIFICATION{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <span class="section-label">RECRUITER CREDIBILITY CHECK</span>
+    <h1>Recruiter Verification</h1>
+    <p>
+        Review recruiter information and look for suspicious communication
+        or inconsistencies before responding to a job offer.
+    </p>
+</section>
+
+
+<section class="verification-layout">
+
+    <!-- RECRUITER FORM -->
+    <div class="job-form-card">
+
+        <div class="form-card-heading">
+            <div>
+                <span class="section-label">RECRUITER INFORMATION</span>
+                <h2>Enter recruiter details</h2>
+                <p>Provide the available information about the person contacting you.</p>
+            </div>
+
+            <div class="form-heading-icon">◈</div>
+        </div>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="job-form-group">
+                <label for="recruiter_name">Recruiter Name</label>
+                <input
+                    type="text"
+                    id="recruiter_name"
+                    name="recruiter_name"
+                    placeholder="Enter the recruiter's full name"
+                    required
+                >
+            </div>
+
+
+            <div class="job-form-group">
+                <label for="company_name">Associated Company</label>
+                <input
+                    type="text"
+                    id="company_name"
+                    name="company_name"
+                    placeholder="Enter the company name"
+                >
+            </div>
+
+
+            <div class="job-form-group">
+                <label for="email">Recruiter Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="recruiter@example.com"
+                >
+            </div>
+
+
+            <div class="job-form-group">
+                <label for="phone">Contact Number <span>(Optional)</span></label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter contact number"
+                >
+            </div>
+
+
+            <div class="job-form-group">
+                <label for="profile_url">Professional Profile URL <span>(Optional)</span></label>
+                <input
+                    type="url"
+                    id="profile_url"
+                    name="profile_url"
+                    placeholder="https://www.linkedin.com/in/example"
+                >
+            </div>
+
+
+            <div class="job-form-group">
+                <label for="communication">Recruiter Message <span>(Optional)</span></label>
+                <textarea
+                    id="communication"
+                    name="communication"
+                    rows="6"
+                    placeholder="Paste the message or job offer communication you received..."
+                ></textarea>
+                <small>Include unusual requests, payment demands or other details if present.</small>
+            </div>
+
+
+            <button type="submit" class="analyse-submit-button">
+                Verify Recruiter <span>→</span>
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- INFORMATION PANEL -->
+    <aside class="analysis-info-panel">
+
+        <div class="info-panel-top">
+            <span class="section-label">VERIFICATION GUIDE</span>
+
+            <h2>Know who you're communicating with.</h2>
+
+            <p>
+                A recruiter may claim to represent a genuine company.
+                Check whether their identity and communication are consistent.
+            </p>
+        </div>
+
+
+        <div class="info-step">
+            <span class="step-number">01</span>
+
+            <div>
+                <h3>Identity and Affiliation</h3>
+                <p>Review the recruiter's name and claimed company association.</p>
+            </div>
+        </div>
+
+
+        <div class="info-step">
+            <span class="step-number">02</span>
+
+            <div>
+                <h3>Contact Information</h3>
+                <p>Examine email domains, contact details and professional profiles.</p>
+            </div>
+        </div>
+
+
+        <div class="info-step">
+            <span class="step-number">03</span>
+
+            <div>
+                <h3>Communication Patterns</h3>
+                <p>Look for pressure tactics, payment requests and suspicious promises.</p>
+            </div>
+        </div>
+
+
+        <div class="info-panel-note">
+            <span>ⓘ</span>
+
+            <p>
+                A professional profile or company email does not guarantee
+                that a recruiter is genuine. Confirm their identity through
+                the company's independently verified contact channels.
+            </p>
+        </div>
+
+    </aside>
+
+</section>
+
+{% endblock %}

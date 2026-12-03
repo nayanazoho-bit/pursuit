@@ -1,0 +1,337 @@
+/* =========================
+   REGISTRATION PAGE
+========================= */
+
+.auth-right:has(#confirm_password) {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.auth-right:has(#confirm_password) .login-heading {
+    margin-bottom: 22px;
+}
+
+.auth-right:has(#confirm_password) .form-group {
+    margin-bottom: 15px;
+}
+
+.auth-right:has(#confirm_password) .form-group input {
+    height: 45px;
+}
+
+.auth-right:has(#confirm_password) .security-note {
+    margin-top: 25px;
+}
+/* =========================
+   COMPANY VERIFICATION
+========================= */
+
+.verification-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(250px, 0.9fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.verification-layout .job-form-card,
+.verification-layout .analysis-info-panel {
+    height: fit-content;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .verification-layout {
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================
+   RECRUITER VERIFICATION
+========================= */
+
+.verification-layout .job-form-group textarea {
+    min-height: 130px;
+}
+
+.verification-layout .job-form-group small {
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .verification-layout {
+        grid-template-columns: 1fr;
+    }
+}
+/* =====================================
+   ANALYSIS HISTORY PAGE
+===================================== */
+
+.history-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.history-overview-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #e8edf2;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.history-overview-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #edf3f8;
+    color: #244967;
+    font-size: 22px;
+}
+
+.history-overview-card span {
+    color: #8492a1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.history-overview-card h2 {
+    margin: 5px 0 0;
+    color: #1b2e43;
+    font-size: 25px;
+}
+
+.history-section {
+    background: #ffffff;
+    border: 1px solid #e8edf2;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.history-heading h2 {
+    margin: 7px 0;
+    color: #1b2e43;
+    font-size: 20px;
+}
+
+.history-heading p {
+    margin: 0;
+    color: #8492a1;
+    font-size: 13px;
+}
+
+.history-new-button,
+.history-empty-button {
+    display: inline-block;
+    padding: 11px 16px;
+    border-radius: 7px;
+    background: #183954;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.history-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.history-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 65%;
+    padding: 0 13px;
+    border: 1px solid #e2e8ee;
+    border-radius: 7px;
+    color: #8291a0;
+}
+
+.history-search input {
+    width: 100%;
+    height: 42px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #1b2e43;
+    font-size: 12px;
+}
+
+.history-controls select {
+    min-width: 170px;
+    padding: 0 12px;
+    border: 1px solid #e2e8ee;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #536579;
+    font-size: 12px;
+    outline: none;
+}
+
+.history-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.history-table th {
+    padding: 15px 12px;
+    background: #f6f8fa;
+    color: #8291a0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    white-space: nowrap;
+}
+
+.history-table td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #edf0f3;
+    color: #526477;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.history-job {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.history-job strong {
+    color: #20364c;
+    font-size: 13px;
+}
+
+.history-job span {
+    color: #8b98a6;
+    font-size: 11px;
+}
+
+.risk-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.risk-badge.low {
+    background: #e8f6ef;
+    color: #278456;
+}
+
+.risk-badge.medium {
+    background: #fff4df;
+    color: #b47a20;
+}
+
+.risk-badge.high {
+    background: #fdebea;
+    color: #c34d49;
+}
+
+.history-view-link {
+    color: #315c7d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.history-view-link:hover {
+    text-decoration: underline;
+}
+
+.history-empty-state {
+    padding: 55px 20px;
+    text-align: center;
+    white-space: normal;
+}
+
+.history-empty-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 17px;
+    border-radius: 15px;
+    background: #edf3f8;
+    color: #315c7d;
+    font-size: 27px;
+}
+
+.history-empty-state h3 {
+    margin: 0 0 9px;
+    color: #20364c;
+    font-size: 17px;
+}
+
+.history-empty-state p {
+    max-width: 380px;
+    margin: 0 auto 20px;
+    color: #8996a4;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.history-footer {
+    padding-top: 18px;
+    color: #9aa5b0;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .history-overview {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .history-section {
+        padding: 16px;
+    }
+
+    .history-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .history-controls {
+        flex-direction: column;
+    }
+
+    .history-search {
+        width: auto;
+    }
+
+    .history-controls select {
+        height: 42px;
+    }
+}

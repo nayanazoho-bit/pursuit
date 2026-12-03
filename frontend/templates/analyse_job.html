@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Analyse a Job | PURSUIT{% endblock %}
+{% block breadcrumb %}ANALYSE A JOB{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <span class="section-label">AI-POWERED JOB ASSESSMENT</span>
+    <h1>Analyse a Job</h1>
+    <p>
+        Evaluate a job opportunity before applying. Submit its details
+        and identify potential warning signs.
+    </p>
+</section>
+
+<section class="job-analysis-layout">
+
+    <!-- ANALYSIS FORM -->
+    <div class="job-form-card">
+
+        <div class="form-card-heading">
+            <div>
+                <span class="section-label">JOB INFORMATION</span>
+                <h2>Enter opportunity details</h2>
+                <p>Provide as much information as possible for a better assessment.</p>
+            </div>
+            <div class="form-heading-icon">⌕</div>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="job-form-group">
+                <label for="job_title">Job Title</label>
+                <input
+                    type="text"
+                    id="job_title"
+                    name="job_title"
+                    placeholder="e.g. Junior Data Analyst"
+                >
+            </div>
+
+            <div class="job-form-group">
+                <label for="company_name">Company Name</label>
+                <input
+                    type="text"
+                    id="company_name"
+                    name="company_name"
+                    placeholder="Enter the company name"
+                >
+            </div>
+
+            <div class="job-form-group">
+                <label for="job_location">Job Location</label>
+                <input
+                    type="text"
+                    id="job_location"
+                    name="job_location"
+                    placeholder="e.g. Bengaluru / Remote"
+                >
+            </div>
+
+            <div class="job-form-group">
+                <label for="job_url">Job Posting URL <span>(Optional)</span></label>
+                <input
+                    type="url"
+                    id="job_url"
+                    name="job_url"
+                    placeholder="https://example.com/job"
+                >
+            </div>
+
+            <div class="job-form-group">
+                <label for="job_description">Job Description</label>
+                <textarea
+                    id="job_description"
+                    name="job_description"
+                    rows="7"
+                    placeholder="Paste the complete job description here..."
+                ></textarea>
+                <small>Include responsibilities, qualifications, salary and application details if available.</small>
+            </div>
+
+            <div class="upload-section">
+
+                <label>Upload Job Document <span>(Optional)</span></label>
+
+                <label for="job_file" class="upload-box">
+                    <div class="upload-icon">↑</div>
+                    <h3>Choose a file to upload</h3>
+                    <p>PDF, DOC or DOCX files</p>
+                    <span class="upload-browse">Browse Files</span>
+                    <input
+                        type="file"
+                        id="job_file"
+                        name="job_file"
+                        accept=".pdf,.doc,.docx"
+                    >
+                </label>
+
+                <p id="selected-file" class="selected-file">
+                    No file selected
+                </p>
+
+            </div>
+
+            <button type="submit" class="analyse-submit-button">
+                Analyse Job Opportunity <span>→</span>
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- INFORMATION PANEL -->
+    <aside class="analysis-info-panel">
+
+        <div class="info-panel-top">
+            <span class="section-label">HOW IT WORKS</span>
+            <h2>Make informed decisions.</h2>
+            <p>
+                PURSUIT helps you examine job opportunities and understand
+                possible scam indicators.
+            </p>
+        </div>
+
+        <div class="info-step">
+            <span class="step-number">01</span>
+            <div>
+                <h3>Submit Job Details</h3>
+                <p>Enter the job information or upload its document.</p>
+            </div>
+        </div>
+
+        <div class="info-step">
+            <span class="step-number">02</span>
+            <div>
+                <h3>AI Risk Assessment</h3>
+                <p>The system examines the available information for suspicious patterns.</p>
+            </div>
+        </div>
+
+        <div class="info-step">
+            <span class="step-number">03</span>
+            <div>
+                <h3>Understand the Results</h3>
+                <p>Review the risk score, warning signs and suggested verification steps.</p>
+            </div>
+        </div>
+
+        <div class="info-panel-note">
+            <span>ⓘ</span>
+            <p>
+                An automated assessment is an aid to decision-making,
+                not a guarantee that a job is genuine or fraudulent.
+                Verify important details independently.
+            </p>
+        </div>
+
+    </aside>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const jobFile = document.getElementById("job_file");
+    const selectedFile = document.getElementById("selected-file");
+
+    jobFile.addEventListener("change", function () {
+        if (this.files.length > 0) {
+            selectedFile.textContent = "Selected: " + this.files[0].name;
+        } else {
+            selectedFile.textContent = "No file selected";
+        }
+    });
+</script>
+{% endblock %}

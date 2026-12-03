@@ -1,0 +1,285 @@
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F5F7FA;
+    color: #1B2E43;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: #142D49;
+    color: #FFFFFF;
+
+    padding: 28px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 8px 35px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+
+    background: #FFFFFF;
+    color: #142D49;
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #B7C7D8;
+}
+
+
+/* MENU */
+
+.menu-heading {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    color: #91A6BA;
+
+    margin: 18px 10px 12px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 12px;
+    margin-bottom: 5px;
+
+    border-radius: 8px;
+
+    color: #D7E1EC;
+    font-size: 13px;
+
+    transition: 0.2s;
+}
+
+.nav-icon {
+    width: 20px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #294967;
+    color: #FFFFFF;
+}
+
+
+/* SIDEBAR BOTTOM */
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.safety-note {
+    padding: 16px 12px;
+
+    border-top: 1px solid #34506B;
+    border-bottom: 1px solid #34506B;
+}
+
+.safety-note span {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #FFFFFF;
+}
+
+.safety-note p {
+    margin-top: 7px;
+    font-size: 11px;
+    color: #B7C7D8;
+}
+
+.logout-link {
+    display: block;
+
+    margin-top: 20px;
+    padding: 10px;
+
+    font-size: 13px;
+    color: #D7E1EC;
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* HEADER */
+
+.top-header {
+    height: 75px;
+
+    padding: 0 40px;
+
+    background: #FFFFFF;
+    border-bottom: 1px solid #E7ECF1;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #8492A2;
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 13px;
+}
+
+.profile-avatar {
+    width: 35px;
+    height: 35px;
+
+    border-radius: 50%;
+
+    background: #E3EBF3;
+    color: #244563;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+}
+
+
+/* PAGE CONTENT */
+
+.page-content {
+    padding: 35px 40px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 850px) {
+
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .top-header {
+        padding: 0 20px;
+    }
+
+    .page-content {
+        padding: 25px 20px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0 0 30px;
+    }
+
+    .brand-text,
+    .menu-heading,
+    .nav-link {
+        font-size: 0;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .nav-icon {
+        font-size: 19px;
+    }
+
+    .safety-note,
+    .logout-link {
+        display: none;
+    }
+
+    .top-header {
+        padding: 0 12px;
+    }
+
+    .page-content {
+        padding: 20px 12px;
+    }
+}
