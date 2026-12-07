@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | PURSUIT{% endblock %}
+{% block breadcrumb %}DASHBOARD{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <span class="section-label">CAREER SAFETY OVERVIEW</span>
+    <h1>Welcome to PURSUIT</h1>
+    <p>
+        Monitor your job safety activity, evaluate new opportunities,
+        and verify companies and recruiters before you apply.
+    </p>
+</section>
+
+<!-- SUMMARY CARDS -->
+<section class="history-overview">
+
+    <div class="history-overview-card">
+        <div class="history-overview-icon">▤</div>
+        <div>
+            <span>TOTAL ANALYSES</span>
+            <h2>{{ total_analyses|default:"0" }}</h2>
+        </div>
+    </div>
+
+    <div class="history-overview-card">
+        <div class="history-overview-icon">✓</div>
+        <div>
+            <span>LOW RISK</span>
+            <h2>{{ low_risk_count|default:"0" }}</h2>
+        </div>
+    </div>
+
+    <div class="history-overview-card">
+        <div class="history-overview-icon">!</div>
+        <div>
+            <span>HIGH RISK</span>
+            <h2>{{ high_risk_count|default:"0" }}</h2>
+        </div>
+    </div>
+
+</section>
+
+<!-- QUICK ACTIONS & SAFETY GUIDE -->
+<section class="verification-layout">
+
+    <div class="job-form-card">
+
+        <div class="form-card-heading">
+            <div>
+                <span class="section-label">QUICK ACTIONS</span>
+                <h2>What would you like to check?</h2>
+                <p>Choose a tool below to start evaluating an opportunity.</p>
+            </div>
+            <div class="form-heading-icon">▦</div>
+        </div>
+
+        <div class="info-step">
+            <span class="step-number">01</span>
+            <div>
+                <h3>Analyse a Job</h3>
+                <p>Submit a job title, description, URL or document to check for scam indicators.</p>
+                <a href="{% url 'analyse' %}" class="history-view-link">Open Job Analysis →</a>
+            </div>
+        </div>
+
+        <div class="info-step">
+            <span class="step-number">02</span>
+            <div>
+                <h3>Company Verification</h3>
+                <p>Check an organisation's website, email domain and registration details.</p>
+                <a href="{% url 'company_verification' %}" class="history-view-link">Verify a Company →</a>
+            </div>
+        </div>
+
+        <div class="info-step">
+            <span class="step-number">03</span>
+            <div>
+                <h3>Recruiter Verification</h3>
+                <p>Review recruiter contact details and communication for warning signs.</p>
+                <a href="{% url 'recruiter_verification' %}" class="history-view-link">Verify a Recruiter →</a>
+            </div>
+        </div>
+
+    </div>
+
+    <aside class="analysis-info-panel">
+
+        <div class="info-panel-top">
+            <span class="section-label">SAFETY REMINDERS</span>
+            <h2>Stay alert while applying.</h2>
+            <p>
+                Common warning signs include upfront fee requests, generic email domains,
+                and pressure to share sensitive personal documents early.
+            </p>
+        </div>
+
+        <div class="info-panel-note">
+            <span>ⓘ</span>
+            <p>
+                Need quick guidance? Open the PURSUIT Assistant in the bottom-right corner
+                to ask about recruitment red flags.
+            </p>
+        </div>
+
+    </aside>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile | PURSUIT{% endblock %}
+{% block breadcrumb %}MY PROFILE{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <span class="section-label">ACCOUNT SETTINGS</span>
+    <h1>My Profile</h1>
+    <p>
+        Manage your personal details and review your PURSUIT account status.
+    </p>
+</section>
+
+<section class="profile-layout">
+
+    <!-- PROFILE SUMMARY CARD -->
+    <aside class="profile-summary-card">
+
+        <div class="profile-large-avatar">
+            {{ user.first_name|default:user.username|default:"U"|slice:":1"|upper }}
+        </div>
+
+        <h2>{{ user.get_full_name|default:user.username|default:"User" }}</h2>
+        <p>{{ user.email|default:"user@example.com" }}</p>
+
+        <div class="profile-status">
+            <span></span>
+            Active Account
+        </div>
+
+        <div class="profile-summary-divider"></div>
+
+        <div class="profile-summary-detail">
+            <span>USERNAME</span>
+            <strong>{{ user.username|default:"—" }}</strong>
+        </div>
+
+        <div class="profile-summary-detail">
+            <span>MEMBER SINCE</span>
+            <strong>{{ user.date_joined|date:"d M Y"|default:"—" }}</strong>
+        </div>
+
+    </aside>
+
+    <!-- PROFILE DETAILS & ACCOUNT INFO -->
+    <div class="profile-details">
+
+        <div class="profile-details-card">
+
+            <div class="profile-card-heading">
+                <div>
+                    <span class="section-label">PERSONAL INFORMATION</span>
+                    <h2>Update your details</h2>
+                    <p>Keep your contact information accurate for your account.</p>
+                </div>
+                <div class="profile-heading-icon">◎</div>
+            </div>
+
+            <form method="POST" class="profile-form">
+
+                {% csrf_token %}
+
+                <div class="profile-form-grid">
+
+                    <div class="job-form-group">
+                        <label for="full_name">Full Name</label>
+                        <input
+                            type="text"
+                            id="full_name"
+                            name="full_name"
+                            value="{{ user.get_full_name|default:'' }}"
+                            placeholder="Enter your full name"
+                        >
+                    </div>
+
+                    <div class="job-form-group">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            value="{{ user.username|default:'' }}"
+                            readonly
+                        >
+                        <small>Your username cannot be changed.</small>
+                    </div>
+
+                </div>
+
+                <div class="job-form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ user.email|default:'' }}"
+                        placeholder="Enter your email address"
+                    >
+                </div>
+
+                <div class="profile-form-actions">
+                    <button type="submit" class="profile-save-button">
+                        Save Changes <span>→</span>
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="profile-details-card account-info-card">
+
+            <div class="profile-card-heading">
+                <div>
+                    <span class="section-label">ACCOUNT OVERVIEW</span>
+                    <h2>Security &amp; Status</h2>
+                    <p>Summary of your PURSUIT career safety account.</p>
+                </div>
+                <div class="profile-heading-icon">✓</div>
+            </div>
+
+            <div class="account-info-row">
+                <div>
+                    <strong>Account Status</strong>
+                    <p>Your account is active and ready to run job and verification checks.</p>
+                </div>
+                <span class="account-active-badge">ACTIVE</span>
+            </div>
+
+            <div class="account-info-row">
+                <div>
+                    <strong>Data Privacy</strong>
+                    <p>Your submitted job descriptions and verification checks remain private.</p>
+                </div>
+                <span class="account-info-label">Protected</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

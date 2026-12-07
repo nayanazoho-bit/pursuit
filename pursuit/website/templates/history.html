@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Analysis History | PURSUIT{% endblock %}
+{% block breadcrumb %}ANALYSIS HISTORY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <span class="section-label">YOUR ACTIVITY</span>
+    <h1>Analysis History</h1>
+    <p>
+        Review your previously analysed job opportunities and
+        keep track of their risk assessment results.
+    </p>
+</section>
+
+<!-- HISTORY OVERVIEW -->
+<section class="history-overview">
+
+    <div class="history-overview-card">
+        <div class="history-overview-icon">▤</div>
+        <div>
+            <span>TOTAL ANALYSES</span>
+            <h2>{{ total_analyses|default:"0" }}</h2>
+        </div>
+    </div>
+
+    <div class="history-overview-card">
+        <div class="history-overview-icon">✓</div>
+        <div>
+            <span>LOW RISK</span>
+            <h2>{{ low_risk_count|default:"0" }}</h2>
+        </div>
+    </div>
+
+    <div class="history-overview-card">
+        <div class="history-overview-icon">!</div>
+        <div>
+            <span>HIGH RISK</span>
+            <h2>{{ high_risk_count|default:"0" }}</h2>
+        </div>
+    </div>
+
+</section>
+
+<!-- HISTORY TABLE -->
+<section class="history-section">
+
+    <div class="history-heading">
+        <div>
+            <span class="section-label">RECORDS</span>
+            <h2>Previous Analyses</h2>
+            <p>Your job analysis activity will appear here.</p>
+        </div>
+
+        <a href="{% url 'analyse' %}" class="history-new-button">
+            + New Analysis
+        </a>
+    </div>
+
+    <!-- SEARCH AND FILTER -->
+    <div class="history-controls">
+
+        <div class="history-search">
+            <span>⌕</span>
+            <input
+                type="search"
+                id="historySearch"
+                placeholder="Search job title or company..."
+            >
+        </div>
+
+        <select id="riskFilter" aria-label="Filter by risk level">
+            <option value="">All Risk Levels</option>
+            <option value="low">Low Risk</option>
+            <option value="medium">Medium Risk</option>
+            <option value="high">High Risk</option>
+        </select>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="history-table-wrapper">
+
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>JOB / COMPANY</th>
+                    <th>DATE</th>
+                    <th>RISK LEVEL</th>
+                    <th>RISK SCORE</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTableBody">
+
+                {% for analysis in analyses %}
+                <tr>
+                    <td>
+                        <div class="history-job">
+                            <strong>{{ analysis.job_title }}</strong>
+                            <span>{{ analysis.company_name }}</span>
+                        </div>
+                    </td>
+
+                    <td>{{ analysis.created_at|date:"d M Y" }}</td>
+
+                    <td>
+                        <span class="risk-badge {{ analysis.risk_level|lower }}">
+                            {{ analysis.risk_level }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <strong>{{ analysis.risk_score }}%</strong>
+                    </td>
+
+                    <td>
+                        <a href="#" class="history-view-link">
+                            View Details →
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5">
+                        <div class="history-empty-state">
+                            <div class="history-empty-icon">▤</div>
+                            <h3>No analyses yet</h3>
+                            <p>
+                                Your previous job analysis records
+                                will appear here once you start analysing opportunities.
+                            </p>
+                            <a href="{% url 'analyse' %}" class="history-empty-button">
+                                Analyse Your First Job →
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <div class="history-footer">
+        <span>Analysis records are private to your account.</span>
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("historySearch");
+    const riskFilter = document.getElementById("riskFilter");
+    const rows = document.querySelectorAll("#historyTableBody tr");
+
+    function filterHistory() {
+        const searchValue = searchInput.value.toLowerCase();
+        const riskValue = riskFilter.value.toLowerCase();
+
+        rows.forEach(function (row) {
+            const rowText = row.innerText.toLowerCase();
+            const badge = row.querySelector(".risk-badge");
+            const rowRisk = badge ? badge.innerText.toLowerCase() : "";
+
+            const matchesSearch = rowText.includes(searchValue);
+            const matchesRisk = !riskValue || rowRisk.includes(riskValue);
+
+            row.style.display =
+                matchesSearch && matchesRisk ? "" : "none";
+        });
+    }
+
+    searchInput.addEventListener("input", filterHistory);
+    riskFilter.addEventListener("change", filterHistory);
+
+});
+</script>
+{% endblock %}
